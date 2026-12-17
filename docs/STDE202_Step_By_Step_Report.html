@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STDE202 DevOps 1 — Step-by-Step Report</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 4px 0; color: #cbd5e1; }
+    header a { color: #93c5fd; }
+    main {
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+    .arch-box, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .step-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h2 { margin: 4px 0 12px; font-size: 1.35rem; }
+    h3 { margin: 18px 0 8px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .why { background: #f1f5f9; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 6px; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .shot {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .shot img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    @media print {
+      body { background: #fff; }
+      .card, .arch-box { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>STDE202 DevOps 1 — Step-by-Step Project Report</h1>
+    <p>Vijaybhoomi School of Science and Technology | Local Environment: Windows + WSL2 Ubuntu 24.04.4 LTS</p>
+    <p>Repository: <a href="https://github.com/hypertonny/devops_endterm">https://github.com/hypertonny/devops_endterm</a> (Release: v1.0)</p>
+  </header>
+
+  <main>
+    <section class="arch-box">
+      <h2>System Architecture Overview</h2>
+      <p>Here is the big picture of how every component connects on our Ubuntu server:</p>
+      <div class="shot">
+        <img src="architecture_diagram.png" alt="Architecture Diagram" />
+        <div class="caption">Figure 1: Complete DevOps Deployment Architecture</div>
+      </div>
+    </section>
+
+    
+    <section class="card">
+      <div class="step-badge">Step 1</div>
+      <h2>Prepare the Server (User, Folders &amp; Permissions)</h2>
+      <p class="why"><strong>In simple words:</strong> Instead of running our web app as the admin user (root), we create a dedicated user named &#x27;webapp&#x27; with no login shell. That way, even if something goes wrong in the app, it cannot harm the rest of the server.</p>
+      <h3>Commands Used</h3>
+      <pre><code>sudo apt-get update
+sudo apt-get install -y nginx ufw openssh-server python3 curl dnsutils iputils-ping
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin webapp
+sudo mkdir -p /opt/webapp/app /opt/webapp/config /opt/webapp/scripts /opt/webapp/logs /etc/webapp
+sudo chown -R webapp:webapp /opt/webapp
+sudo chmod 750 /opt/webapp /opt/webapp/app /opt/webapp/config /opt/webapp/scripts /opt/webapp/logs
+sudo chmod 640 /opt/webapp/config/app.conf /etc/webapp/webapp.env</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step1_server_setup.png" alt="Screenshot 1: Dedicated &#x27;webapp&#x27; user and least-privilege folder permissions on Ubuntu." />
+        <div class="caption">Screenshot 1: Dedicated &#x27;webapp&#x27; user and least-privilege folder permissions on Ubuntu.</div>
+      </div>
+      
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 2</div>
+      <h2>Deploy the App with systemd &amp; Nginx Reverse Proxy</h2>
+      <p class="why"><strong>In simple words:</strong> We run our Python app (app.py) in the background using systemd so it starts automatically and restarts if it crashes. Settings are stored in app.conf and webapp.env (never hard-coded). Nginx sits in front on port 8080 and forwards requests to Python on 127.0.0.1:8000.</p>
+      <h3>Commands Used</h3>
+      <pre><code>sudo systemctl daemon-reload
+sudo systemctl enable webapp
+sudo systemctl start webapp
+sudo nginx -t
+sudo systemctl restart nginx
+curl -i http://127.0.0.1:8080/health</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step2_systemd_nginx.png" alt="Screenshot 2: webapp.service running, Nginx syntax OK, and /health returning HTTP 200 OK." />
+        <div class="caption">Screenshot 2: webapp.service running, Nginx syntax OK, and /health returning HTTP 200 OK.</div>
+      </div>
+      
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 3</div>
+      <h2>Secure the Server (SSH Keys Only &amp; UFW Firewall)</h2>
+      <p class="why"><strong>In simple words:</strong> Passwords can be guessed, so we disable SSH password login and root login in 99-ssh-hardening.conf and allow SSH keys only. We also enable UFW firewall to block all incoming ports except SSH (22), HTTP (80/8080), HTTPS (443), and local loopback (127.0.0.1).</p>
+      <h3>Commands Used</h3>
+      <pre><code>sudo cp configs/99-ssh-hardening.conf /etc/ssh/sshd_config.d/99-hardening.conf
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 8080/tcp
+sudo ufw allow from 127.0.0.1 to any
+sudo ufw --force enable
+sudo ufw status verbose</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step3_ssh_ufw.png" alt="Screenshot 3: SSH key login works, password login is rejected, and UFW firewall is active." />
+        <div class="caption">Screenshot 3: SSH key login works, password login is rejected, and UFW firewall is active.</div>
+      </div>
+      
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 4</div>
+      <h2>Verify Networking &amp; Trace an HTTP Request</h2>
+      <p class="why"><strong>In simple words:</strong> We verify that sshd (22), Python (8000), and Nginx (8080) are listening using ss, check reachability with ping, and check DNS lookup with dig.</p>
+      <h3>Commands Used</h3>
+      <pre><code>ss -tulpn | grep -E &#x27;:22 |:8080 |:8000 &#x27;
+ping -c 3 localhost
+dig +short localhost</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step4_network_checks.png" alt="Screenshot 4: Listening ports (22, 8000, 8080), ping 0% loss, and DNS resolution." />
+        <div class="caption">Screenshot 4: Listening ports (22, 8000, 8080), ping 0% loss, and DNS resolution.</div>
+      </div>
+      
+        <div class="shot">
+          <img src="screenshots/http_request_flow.png" alt="Diagram: Step-by-step journey of an HTTP request from curl to Python." />
+          <div class="caption">Diagram: Step-by-step journey of an HTTP request from curl to Python.</div>
+        </div>
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 5</div>
+      <h2>Deliberate Breakage, Diagnosis &amp; Fix</h2>
+      <p class="why"><strong>In simple words:</strong> To practice troubleshooting, we deliberately stopped the Python app while Nginx kept running. Visitors immediately saw a &#x27;504 Gateway Time-out&#x27;. Using systemctl status, ss, and Nginx error logs, we found the stopped service, restarted it, and confirmed 200 OK.</p>
+      <h3>Commands Used</h3>
+      <pre><code>sudo systemctl stop webapp
+curl -i http://localhost:8080/health
+systemctl status webapp --no-pager
+ss -tulpn | grep &#x27;:8000 &#x27;
+tail -n 1 /var/log/nginx/error.log
+sudo systemctl start webapp
+curl -i http://localhost:8080/health</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step5_troubleshooting.png" alt="Screenshot 5: Breaking the service (504), diagnosing root cause, and restoring 200 OK." />
+        <div class="caption">Screenshot 5: Breaking the service (504), diagnosing root cause, and restoring 200 OK.</div>
+      </div>
+      
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 6</div>
+      <h2>Automate Monitoring &amp; Fresh VM Setup</h2>
+      <p class="why"><strong>In simple words:</strong> health_check.sh checks Disk, Memory, CPU, and /health every run, logging timestamps and warning if anything crosses 80%. setup.sh automates all Steps 1-3 so a fresh Ubuntu VM can be set up with one command.</p>
+      <h3>Commands Used</h3>
+      <pre><code>/opt/webapp/scripts/health_check.sh
+# On a fresh Ubuntu VM:
+sudo bash scripts/setup.sh</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step6_health_check.png" alt="Screenshot 6: Live output from health_check.sh showing Disk, Memory, CPU, and HTTP 200." />
+        <div class="caption">Screenshot 6: Live output from health_check.sh showing Disk, Memory, CPU, and HTTP 200.</div>
+      </div>
+      
+    </section>
+    
+    <section class="card">
+      <div class="step-badge">Step 7</div>
+      <h2>Manage Everything with Git, Branches, PRs &amp; v1.0 Tag</h2>
+      <p class="why"><strong>In simple words:</strong> We tracked all scripts, configs, and docs in Git with .gitignore, built two features on separate branches, merged them via Pull Requests, resolved a planned merge conflict in README.md, and tagged release v1.0.</p>
+      <h3>Commands Used</h3>
+      <pre><code>git checkout -b feature/health-monitoring
+git checkout -b feature/setup-automation
+git merge origin/main   # resolved conflict in README.md
+git tag -a v1.0 -m &quot;Release v1.0: STDE202 DevOps 1 Project&quot;
+git push origin main v1.0</code></pre>
+      <h3>Live Output Screenshot</h3>
+      <div class="shot">
+        <img src="screenshots/step7_git_workflow.png" alt="Screenshot 7: 11 meaningful commits, PR merges, conflict fix, and v1.0 release tag." />
+        <div class="caption">Screenshot 7: 11 meaningful commits, PR merges, conflict fix, and v1.0 release tag.</div>
+      </div>
+      
+    </section>
+    
+  </main>
+</body>
+</html>
