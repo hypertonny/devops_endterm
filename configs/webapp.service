@@ -1,0 +1,16 @@
+[Unit]
+Description=STDE202 Simple Python Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp/app
+EnvironmentFile=/etc/webapp/webapp.env
+ExecStart=/usr/bin/python3 /opt/webapp/app/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
