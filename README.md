@@ -67,8 +67,8 @@ See [docs/architecture.md](docs/architecture.md) for the full diagram and HTTP r
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/hypertonny/devops-stde202-project.git
-   cd devops-stde202-project
+   git clone https://github.com/hypertonny/devops_endterm.git
+   cd devops_endterm
    ```
 
 2. **Run the automated setup script as root:**
