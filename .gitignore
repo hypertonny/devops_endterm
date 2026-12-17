@@ -1,0 +1,22 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets & local environment files (never commit real .env)
+.env
+*.env
+!configs/*.env.example
+
+# Logs
+*.log
+logs/
+
+# Assignment prompt file
+devops project (1).docx
