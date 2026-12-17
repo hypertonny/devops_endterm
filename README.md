@@ -93,6 +93,7 @@ See [docs/architecture.md](docs/architecture.md) for the full diagram and HTTP r
 
 ## Operational Notes
 - Scheduled Monitoring: Copy `configs/webapp-cron.example` to `/etc/cron.d/webapp-health` to run `health_check.sh` every 5 minutes.
+- Security Checklist: See [docs/security-checklist.md](docs/security-checklist.md) to verify SSH, UFW, and file permissions.
 
 ---
 
