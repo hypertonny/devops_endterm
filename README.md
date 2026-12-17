@@ -92,7 +92,8 @@ See [docs/architecture.md](docs/architecture.md) for the full diagram and HTTP r
 - `scripts/setup.sh`: Automates the complete server setup (packages, `webapp` user, permissions, systemd service, Nginx proxy, SSH hardening, and UFW firewall) on a fresh Ubuntu VM.
 
 ## Operational Notes
-- Security Checklist: See `docs/security-checklist.md` to verify SSH, UFW, and file permissions.
+- Scheduled Monitoring: Copy `configs/webapp-cron.example` to `/etc/cron.d/webapp-health` to run `health_check.sh` every 5 minutes.
+- Security Checklist: See [docs/security-checklist.md](docs/security-checklist.md) to verify SSH, UFW, and file permissions.
 
 ---
 
