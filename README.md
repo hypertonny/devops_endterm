@@ -91,6 +91,9 @@ See [docs/architecture.md](docs/architecture.md) for the full diagram and HTTP r
 - `scripts/health_check.sh`: Checks disk, memory, CPU usage, and `/health` HTTP status, logging timestamped results and warnings to `/var/log/webapp/health_check.log`.
 - `scripts/setup.sh`: Automates the complete server setup (packages, `webapp` user, permissions, systemd service, Nginx proxy, SSH hardening, and UFW firewall) on a fresh Ubuntu VM.
 
+## Operational Notes
+- Security Checklist: See `docs/security-checklist.md` to verify SSH, UFW, and file permissions.
+
 ---
 
 ## Documentation
