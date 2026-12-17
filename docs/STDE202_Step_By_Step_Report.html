@@ -3,99 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STDE202 DevOps 1 — Step-by-Step Report</title>
+  <title>STDE202 DevOps 1 — Step-by-Step Project Report</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --border: #e2e8f0;
-    }
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#2563eb; --border:#e2e8f0; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #f8fafc;
-      padding: 40px 24px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 8px; font-size: 2rem; }
-    header p { margin: 4px 0; color: #cbd5e1; }
-    header a { color: #93c5fd; }
-    main {
-      max-width: 980px;
-      margin: 32px auto;
-      padding: 0 20px 60px;
-    }
-    .arch-box, .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .step-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h2 { margin: 4px 0 12px; font-size: 1.35rem; }
-    h3 { margin: 18px 0 8px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .why { background: #f1f5f9; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 6px; }
-    pre {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 14px 16px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 0.9rem;
-    }
-    .shot {
-      margin-top: 10px;
-      text-align: center;
-    }
-    .shot img {
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .caption {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    @media print {
-      body { background: #fff; }
-      .card, .arch-box { break-inside: avoid; box-shadow: none; }
-    }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:linear-gradient(135deg,#1e293b,#0f172a); color:#f8fafc; padding:36px 24px; text-align:center; }
+    header h1 { margin:0 0 8px; font-size:1.95rem; }
+    header p { margin:4px 0; color:#cbd5e1; }
+    header a { color:#93c5fd; }
+    main { max-width:980px; margin:28px auto; padding:0 20px 60px; }
+    .box, .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px 28px; margin-bottom:24px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    .step-badge { display:inline-block; background:#dbeafe; color:#1d4ed8; font-weight:700; font-size:.85rem; padding:4px 12px; border-radius:999px; margin-bottom:8px; }
+    h2 { margin:4px 0 12px; font-size:1.35rem; }
+    h3 { margin:16px 0 8px; font-size:.95rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    ul { margin:6px 0 12px 20px; padding:0; }
+    li { margin-bottom:4px; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.95rem; }
+    th { background:#f1f5f9; }
+    .why { background:#f1f5f9; padding:12px 16px; border-left:4px solid var(--accent); border-radius:6px; margin:12px 0; }
+    pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.88rem; }
+    .shot { margin-top:12px; text-align:center; }
+    .shot img { max-width:100%; border-radius:8px; border:1px solid var(--border); box-shadow:0 4px 12px rgba(0,0,0,.08); }
+    .caption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+    @media print { body{background:#fff;} .card,.box{break-inside:avoid;box-shadow:none;} }
   </style>
 </head>
 <body>
   <header>
     <h1>STDE202 DevOps 1 — Step-by-Step Project Report</h1>
-    <p>Vijaybhoomi School of Science and Technology | Local Environment: Windows + WSL2 Ubuntu 24.04.4 LTS</p>
-    <p>Repository: <a href="https://github.com/hypertonny/devops_endterm">https://github.com/hypertonny/devops_endterm</a> (Release: v1.0)</p>
+    <p>Vijaybhoomi School of Science and Technology | Local Setup: Windows + WSL2 Ubuntu 24.04.4 LTS</p>
+    <p>GitHub Repository: <a href="https://github.com/hypertonny/devops_endterm">https://github.com/hypertonny/devops_endterm</a> | Release: <strong>v1.0</strong></p>
   </header>
-
   <main>
-    <section class="arch-box">
+    <section class="box">
+      <h2>What Tools Were Used (In Simple Words)</h2>
+      <table>
+        <thead><tr><th>Tool / Component</th><th>What It Does</th></tr></thead>
+        <tbody><tr><td><strong>Ubuntu 24.04 (WSL2)</strong></td><td>Our local Linux server running on Windows with systemd enabled.</td></tr><tr><td><strong>Python (http.server)</strong></td><td>Runs our simple web app (/ and /health) without needing extra packages.</td></tr><tr><td><strong>systemd (webapp.service)</strong></td><td>Keeps the web app running in the background and restarts it if it crashes.</td></tr><tr><td><strong>Nginx</strong></td><td>Acts as the front-door reverse proxy on port 8080, forwarding traffic to Python on port 8000.</td></tr><tr><td><strong>OpenSSH (sshd)</strong></td><td>Allows secure remote login using SSH keys only (passwords disabled).</td></tr><tr><td><strong>UFW Firewall</strong></td><td>Blocks all incoming ports except SSH (22), HTTP (80/8080), HTTPS (443), and loopback.</td></tr><tr><td><strong>Bash Scripts</strong></td><td>health_check.sh monitors Disk/RAM/CPU/app; setup.sh automates fresh VM setup.</td></tr><tr><td><strong>Git &amp; GitHub</strong></td><td>Tracks all code in hypertonny/devops_endterm with branches, PRs, conflict fix, and v1.0 tag.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="box">
       <h2>System Architecture Overview</h2>
-      <p>Here is the big picture of how every component connects on our Ubuntu server:</p>
+      <p>Requests enter through the UFW firewall to Nginx (port 8080), which forwards them to our Python web app running on <code>127.0.0.1:8000</code> under the non-login <code>webapp</code> user.</p>
       <div class="shot">
         <img src="architecture_diagram.png" alt="Architecture Diagram" />
         <div class="caption">Figure 1: Complete DevOps Deployment Architecture</div>
@@ -105,28 +57,31 @@
     
     <section class="card">
       <div class="step-badge">Step 1</div>
-      <h2>Prepare the Server (User, Folders &amp; Permissions)</h2>
-      <p class="why"><strong>In simple words:</strong> Instead of running our web app as the admin user (root), we create a dedicated user named &#x27;webapp&#x27; with no login shell. That way, even if something goes wrong in the app, it cannot harm the rest of the server.</p>
+      <h2>Prepare the Server (Packages, Service User &amp; Permissions)</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Installed required packages: nginx, ufw, openssh-server, python3, curl, dnsutils (dig), and iputils-ping.</li><li>Created a dedicated system user named &#x27;webapp&#x27; with no login shell (/usr/sbin/nologin) so the app never runs as root.</li><li>Created organized folders under /opt/webapp/ (app, config, scripts, logs) and /etc/webapp/.</li><li>Locked down permissions: 750 on folders and 640 on config files so other users cannot read secrets.</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> If an attacker ever finds a bug in the web app, they only have the limited &#x27;webapp&#x27; user—not full admin (root) access to the server.</div>
       <h3>Commands Used</h3>
       <pre><code>sudo apt-get update
 sudo apt-get install -y nginx ufw openssh-server python3 curl dnsutils iputils-ping
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin webapp
-sudo mkdir -p /opt/webapp/app /opt/webapp/config /opt/webapp/scripts /opt/webapp/logs /etc/webapp
-sudo chown -R webapp:webapp /opt/webapp
+sudo mkdir -p /opt/webapp/app /opt/webapp/config /opt/webapp/scripts /opt/webapp/logs /etc/webapp /var/log/webapp
+sudo chown -R webapp:webapp /opt/webapp /var/log/webapp
 sudo chmod 750 /opt/webapp /opt/webapp/app /opt/webapp/config /opt/webapp/scripts /opt/webapp/logs
 sudo chmod 640 /opt/webapp/config/app.conf /etc/webapp/webapp.env</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step1_server_setup.png" alt="Screenshot 1: Dedicated &#x27;webapp&#x27; user and least-privilege folder permissions on Ubuntu." />
-        <div class="caption">Screenshot 1: Dedicated &#x27;webapp&#x27; user and least-privilege folder permissions on Ubuntu.</div>
+        <img src="screenshots/step1_server_setup.png" alt="Real output: &#x27;webapp&#x27; user created and folder/config permissions locked down." />
+        <div class="caption">Real output: &#x27;webapp&#x27; user created and folder/config permissions locked down.</div>
       </div>
       
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 2</div>
-      <h2>Deploy the App with systemd &amp; Nginx Reverse Proxy</h2>
-      <p class="why"><strong>In simple words:</strong> We run our Python app (app.py) in the background using systemd so it starts automatically and restarts if it crashes. Settings are stored in app.conf and webapp.env (never hard-coded). Nginx sits in front on port 8080 and forwards requests to Python on 127.0.0.1:8000.</p>
+      <h2>Deploy the Web App with External Config, systemd &amp; Nginx</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Built app/app.py with two endpoints: &#x27;/&#x27; (welcome JSON) and &#x27;/health&#x27; (returns 200 OK JSON).</li><li>Stored settings in configs/app.conf and /etc/webapp/webapp.env instead of hard-coding them in Python.</li><li>Created /etc/systemd/system/webapp.service so Ubuntu runs app.py in the background as user &#x27;webapp&#x27;.</li><li>Configured Nginx (/etc/nginx/sites-available/webapp) on port 8080 (port 80 was already used by a host Docker proxy) to forward requests to 127.0.0.1:8000.</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Nginx acts like a receptionist at the front door, while Python works safely in the back room (127.0.0.1:8000). systemd makes sure the app stays running 24/7.</div>
       <h3>Commands Used</h3>
       <pre><code>sudo systemctl daemon-reload
 sudo systemctl enable webapp
@@ -134,62 +89,73 @@ sudo systemctl start webapp
 sudo nginx -t
 sudo systemctl restart nginx
 curl -i http://127.0.0.1:8080/health</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step2_systemd_nginx.png" alt="Screenshot 2: webapp.service running, Nginx syntax OK, and /health returning HTTP 200 OK." />
-        <div class="caption">Screenshot 2: webapp.service running, Nginx syntax OK, and /health returning HTTP 200 OK.</div>
+        <img src="screenshots/step2_systemd_nginx.png" alt="Real output: webapp.service active (running), Nginx syntax OK, and /health returns 200 OK." />
+        <div class="caption">Real output: webapp.service active (running), Nginx syntax OK, and /health returns 200 OK.</div>
       </div>
       
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 3</div>
       <h2>Secure the Server (SSH Keys Only &amp; UFW Firewall)</h2>
-      <p class="why"><strong>In simple words:</strong> Passwords can be guessed, so we disable SSH password login and root login in 99-ssh-hardening.conf and allow SSH keys only. We also enable UFW firewall to block all incoming ports except SSH (22), HTTP (80/8080), HTTPS (443), and local loopback (127.0.0.1).</p>
+      <h3>What Was Done</h3>
+      <ul><li>Added our Windows public SSH key to ~/.ssh/authorized_keys on Ubuntu.</li><li>Created /etc/ssh/sshd_config.d/99-hardening.conf to enable key login and disable password &amp; root login.</li><li>Tested from Windows PowerShell: key login succeeded, password login was rejected with &#x27;Permission denied (publickey)&#x27;.</li><li>Enabled UFW firewall: default deny incoming, allowing only 22/tcp (SSH), 80/tcp (HTTP), 443/tcp (HTTPS), 8080/tcp (local Nginx), and 127.0.0.1 (loopback).</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Passwords can be brute-forced, whereas SSH keys cannot. UFW closes every unused port so only web and SSH traffic can enter.</div>
       <h3>Commands Used</h3>
       <pre><code>sudo cp configs/99-ssh-hardening.conf /etc/ssh/sshd_config.d/99-hardening.conf
 sudo sshd -t &amp;&amp; sudo systemctl restart ssh
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow 22/tcp
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw allow 8080/tcp
+sudo ufw allow 22/tcp &amp;&amp; sudo ufw allow 80/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw allow 8080/tcp
 sudo ufw allow from 127.0.0.1 to any
 sudo ufw --force enable
 sudo ufw status verbose</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step3_ssh_ufw.png" alt="Screenshot 3: SSH key login works, password login is rejected, and UFW firewall is active." />
-        <div class="caption">Screenshot 3: SSH key login works, password login is rejected, and UFW firewall is active.</div>
+        <img src="screenshots/step3_ssh_ufw.png" alt="Real output: SSH password login rejected, key login works, and UFW is active." />
+        <div class="caption">Real output: SSH password login rejected, key login works, and UFW is active.</div>
       </div>
       
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 4</div>
-      <h2>Verify Networking &amp; Trace an HTTP Request</h2>
-      <p class="why"><strong>In simple words:</strong> We verify that sshd (22), Python (8000), and Nginx (8080) are listening using ss, check reachability with ping, and check DNS lookup with dig.</p>
+      <h2>Verify Networking &amp; Understand How an HTTP Request Travels</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Checked open ports with &#x27;ss -tulpn&#x27; (confirmed sshd on 22, Python on 127.0.0.1:8000, Nginx on 8080).</li><li>Checked server reachability with &#x27;ping -c 3 localhost&#x27; (0% packet loss).</li><li>Checked DNS lookup with &#x27;dig +short localhost&#x27; (returned 127.0.0.1).</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Understanding how a request travels (DNS -&gt; TCP Handshake -&gt; IP -&gt; Firewall -&gt; Nginx -&gt; Python) helps us quickly find where a problem is if something breaks.</div>
       <h3>Commands Used</h3>
       <pre><code>ss -tulpn | grep -E &#x27;:22 |:8080 |:8000 &#x27;
 ping -c 3 localhost
 dig +short localhost</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step4_network_checks.png" alt="Screenshot 4: Listening ports (22, 8000, 8080), ping 0% loss, and DNS resolution." />
-        <div class="caption">Screenshot 4: Listening ports (22, 8000, 8080), ping 0% loss, and DNS resolution.</div>
+        <img src="screenshots/step4_network_checks.png" alt="Real output: Ports 22, 8000, and 8080 listening; ping 0% loss; dig returns 127.0.0.1." />
+        <div class="caption">Real output: Ports 22, 8000, and 8080 listening; ping 0% loss; dig returns 127.0.0.1.</div>
       </div>
       
+        <div class="why" style="margin-top:16px;">
+          <strong>How an HTTP Request Travels (Step-by-Step):</strong>
+          <ol style="margin:8px 0 0 18px;">
+            <li><strong>DNS Lookup:</strong> <code>curl</code> resolves <code>localhost</code> to IP <code>127.0.0.1</code>.</li>
+            <li><strong>TCP 3-Way Handshake:</strong> Client and Nginx exchange <code>SYN</code> &rarr; <code>SYN-ACK</code> &rarr; <code>ACK</code> on port <code>8080</code>.</li>
+            <li><strong>IP Routing:</strong> Linux routes the packet internally on loopback (<code>127.0.0.1</code>).</li>
+            <li><strong>UFW Firewall:</strong> Checks rules and allows port <code>8080/tcp</code> through.</li>
+            <li><strong>Nginx Reverse Proxy:</strong> Receives <code>GET /health</code> and forwards it to <code>127.0.0.1:8000</code>.</li>
+            <li><strong>Python App:</strong> Returns <code>HTTP/1.1 200 OK</code> with JSON back through Nginx to <code>curl</code>.</li>
+          </ol>
+        </div>
         <div class="shot">
-          <img src="screenshots/http_request_flow.png" alt="Diagram: Step-by-step journey of an HTTP request from curl to Python." />
-          <div class="caption">Diagram: Step-by-step journey of an HTTP request from curl to Python.</div>
+          <img src="screenshots/http_request_flow.png" alt="HTTP Request Flow Diagram" />
+          <div class="caption">Diagram: Path of an HTTP request from client to Python app.</div>
         </div>
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 5</div>
-      <h2>Deliberate Breakage, Diagnosis &amp; Fix</h2>
-      <p class="why"><strong>In simple words:</strong> To practice troubleshooting, we deliberately stopped the Python app while Nginx kept running. Visitors immediately saw a &#x27;504 Gateway Time-out&#x27;. Using systemctl status, ss, and Nginx error logs, we found the stopped service, restarted it, and confirmed 200 OK.</p>
+      <h2>Deliberate Breakage, Diagnosis &amp; Fix (Troubleshooting)</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Deliberately stopped the backend app (&#x27;sudo systemctl stop webapp&#x27;) while leaving Nginx running.</li><li>Observed the symptom: &#x27;curl -i http://localhost:8080/health&#x27; returned &#x27;504 Gateway Time-out&#x27;.</li><li>Diagnosed using 3 simple commands: &#x27;systemctl status webapp&#x27; (showed inactive/dead), &#x27;ss -tulpn | grep 8000&#x27; (nothing listening), and &#x27;tail /var/log/nginx/error.log&#x27; (upstream timed out).</li><li>Fixed it by running &#x27;sudo systemctl start webapp&#x27; and verified &#x27;200 OK&#x27; returned.</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Practicing breakage shows how to diagnose real production outages step-by-step instead of guessing.</div>
       <h3>Commands Used</h3>
       <pre><code>sudo systemctl stop webapp
 curl -i http://localhost:8080/health
@@ -198,48 +164,50 @@ ss -tulpn | grep &#x27;:8000 &#x27;
 tail -n 1 /var/log/nginx/error.log
 sudo systemctl start webapp
 curl -i http://localhost:8080/health</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step5_troubleshooting.png" alt="Screenshot 5: Breaking the service (504), diagnosing root cause, and restoring 200 OK." />
-        <div class="caption">Screenshot 5: Breaking the service (504), diagnosing root cause, and restoring 200 OK.</div>
+        <img src="screenshots/step5_troubleshooting.png" alt="Real output: Stopping webapp caused 504; diagnosed with systemctl/ss/logs; restarted to 200 OK." />
+        <div class="caption">Real output: Stopping webapp caused 504; diagnosed with systemctl/ss/logs; restarted to 200 OK.</div>
       </div>
       
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 6</div>
-      <h2>Automate Monitoring &amp; Fresh VM Setup</h2>
-      <p class="why"><strong>In simple words:</strong> health_check.sh checks Disk, Memory, CPU, and /health every run, logging timestamps and warning if anything crosses 80%. setup.sh automates all Steps 1-3 so a fresh Ubuntu VM can be set up with one command.</p>
+      <h2>Automate Health Monitoring &amp; Fresh VM Setup</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Wrote scripts/health_check.sh to check Disk %, Memory %, CPU %, and &#x27;/health&#x27; HTTP 200.</li><li>It writes timestamped logs to /var/log/webapp/health_check.log and prints WARNING if any metric reaches 80%+ or /health fails.</li><li>Wrote scripts/setup.sh to reproduce the entire server setup (packages, user, permissions, systemd, Nginx, SSH, UFW) on any fresh Ubuntu VM.</li><li>Added configs/webapp-cron.example to schedule health_check.sh every 5 minutes.</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Automation saves time, prevents human mistakes, and alerts us early if the server is running out of disk, RAM, or CPU.</div>
       <h3>Commands Used</h3>
       <pre><code>/opt/webapp/scripts/health_check.sh
 # On a fresh Ubuntu VM:
 sudo bash scripts/setup.sh</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step6_health_check.png" alt="Screenshot 6: Live output from health_check.sh showing Disk, Memory, CPU, and HTTP 200." />
-        <div class="caption">Screenshot 6: Live output from health_check.sh showing Disk, Memory, CPU, and HTTP 200.</div>
+        <img src="screenshots/step6_health_check.png" alt="Real output: health_check.sh reporting Disk (2%), Memory (33%), CPU (1%), and HTTP 200." />
+        <div class="caption">Real output: health_check.sh reporting Disk (2%), Memory (33%), CPU (1%), and HTTP 200.</div>
       </div>
       
     </section>
-    
     <section class="card">
       <div class="step-badge">Step 7</div>
-      <h2>Manage Everything with Git, Branches, PRs &amp; v1.0 Tag</h2>
-      <p class="why"><strong>In simple words:</strong> We tracked all scripts, configs, and docs in Git with .gitignore, built two features on separate branches, merged them via Pull Requests, resolved a planned merge conflict in README.md, and tagged release v1.0.</p>
+      <h2>Manage Everything in GitHub (Branches, PRs, Conflict &amp; v1.0 Tag)</h2>
+      <h3>What Was Done</h3>
+      <ul><li>Initialized Git with .gitignore and pushed 16 meaningful commits to hypertonny/devops_endterm.</li><li>Developed features on separate branches and merged PR #1 (feature/cron-monitoring) and PR #2 (feature/security-checklist).</li><li>Triggered a real merge conflict in README.md between both branches, resolved it by keeping both updates, and committed the fix.</li><li>Tagged the completed release as v1.0.</li></ul>
+      <div class="why"><strong>Why We Did This (Simple Terms):</strong> Branches and Pull Requests let teammates review changes safely before merging into main, and tags mark stable releases.</div>
       <h3>Commands Used</h3>
-      <pre><code>git checkout -b feature/health-monitoring
-git checkout -b feature/setup-automation
+      <pre><code>git checkout -b feature/cron-monitoring
+git checkout -b feature/security-checklist
 git merge origin/main   # resolved conflict in README.md
-git tag -a v1.0 -m &quot;Release v1.0: STDE202 DevOps 1 Project&quot;
+git commit -m &quot;fix: resolve merge conflict in README.md&quot;
+git tag -f -a v1.0 -m &quot;Release v1.0: STDE202 DevOps 1 Project&quot;
 git push origin main v1.0</code></pre>
-      <h3>Live Output Screenshot</h3>
+      <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step7_git_workflow.png" alt="Screenshot 7: 11 meaningful commits, PR merges, conflict fix, and v1.0 release tag." />
-        <div class="caption">Screenshot 7: 11 meaningful commits, PR merges, conflict fix, and v1.0 release tag.</div>
+        <img src="screenshots/step7_git_workflow.png" alt="Real output: PR #1 &amp; #2 merged on devops_endterm, conflict resolved, and v1.0 tagged." />
+        <div class="caption">Real output: PR #1 &amp; #2 merged on devops_endterm, conflict resolved, and v1.0 tagged.</div>
       </div>
       
     </section>
-    
   </main>
 </body>
 </html>
