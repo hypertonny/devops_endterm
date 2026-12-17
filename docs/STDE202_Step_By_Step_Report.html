@@ -71,7 +71,7 @@ sudo chmod 750 /opt/webapp /opt/webapp/app /opt/webapp/config /opt/webapp/script
 sudo chmod 640 /opt/webapp/config/app.conf /etc/webapp/webapp.env</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step1_server_setup.png" alt="Real output: &#x27;webapp&#x27; user created and folder/config permissions locked down." />
+        <img src="screenshots/real_step1_user_perms.png" alt="Real output: &#x27;webapp&#x27; user created and folder/config permissions locked down." />
         <div class="caption">Real output: &#x27;webapp&#x27; user created and folder/config permissions locked down.</div>
       </div>
       
@@ -91,7 +91,7 @@ sudo systemctl restart nginx
 curl -i http://127.0.0.1:8080/health</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step2_systemd_nginx.png" alt="Real output: webapp.service active (running), Nginx syntax OK, and /health returns 200 OK." />
+        <img src="screenshots/real_step2_systemd_nginx.png" alt="Real output: webapp.service active (running), Nginx syntax OK, and /health returns 200 OK." />
         <div class="caption">Real output: webapp.service active (running), Nginx syntax OK, and /health returns 200 OK.</div>
       </div>
       
@@ -113,7 +113,7 @@ sudo ufw --force enable
 sudo ufw status verbose</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step3_ssh_ufw.png" alt="Real output: SSH password login rejected, key login works, and UFW is active." />
+        <img src="screenshots/real_step3_ssh_ufw.png" alt="Real output: SSH password login rejected, key login works, and UFW is active." />
         <div class="caption">Real output: SSH password login rejected, key login works, and UFW is active.</div>
       </div>
       
@@ -130,7 +130,7 @@ ping -c 3 localhost
 dig +short localhost</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step4_network_checks.png" alt="Real output: Ports 22, 8000, and 8080 listening; ping 0% loss; dig returns 127.0.0.1." />
+        <img src="screenshots/real_step4_network_checks.png" alt="Real output: Ports 22, 8000, and 8080 listening; ping 0% loss; dig returns 127.0.0.1." />
         <div class="caption">Real output: Ports 22, 8000, and 8080 listening; ping 0% loss; dig returns 127.0.0.1.</div>
       </div>
       
@@ -166,7 +166,7 @@ sudo systemctl start webapp
 curl -i http://localhost:8080/health</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step5_troubleshooting.png" alt="Real output: Stopping webapp caused 504; diagnosed with systemctl/ss/logs; restarted to 200 OK." />
+        <img src="screenshots/real_step5_6_troubleshoot_health.jpg" alt="Real output: Stopping webapp caused 504; diagnosed with systemctl/ss/logs; restarted to 200 OK." />
         <div class="caption">Real output: Stopping webapp caused 504; diagnosed with systemctl/ss/logs; restarted to 200 OK.</div>
       </div>
       
@@ -183,7 +183,7 @@ curl -i http://localhost:8080/health</code></pre>
 sudo bash scripts/setup.sh</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step6_health_check.png" alt="Real output: health_check.sh reporting Disk (2%), Memory (33%), CPU (1%), and HTTP 200." />
+        <img src="screenshots/real_step5_6_troubleshoot_health.jpg" alt="Real output: health_check.sh reporting Disk (2%), Memory (33%), CPU (1%), and HTTP 200." />
         <div class="caption">Real output: health_check.sh reporting Disk (2%), Memory (33%), CPU (1%), and HTTP 200.</div>
       </div>
       
@@ -203,7 +203,7 @@ git tag -f -a v1.0 -m &quot;Release v1.0: STDE202 DevOps 1 Project&quot;
 git push origin main v1.0</code></pre>
       <h3>Screenshot / Live Output</h3>
       <div class="shot">
-        <img src="screenshots/step7_git_workflow.png" alt="Real output: PR #1 &amp; #2 merged on devops_endterm, conflict resolved, and v1.0 tagged." />
+        <img src="screenshots/real_step7_git_prs.png" alt="Real output: PR #1 &amp; #2 merged on devops_endterm, conflict resolved, and v1.0 tagged." />
         <div class="caption">Real output: PR #1 &amp; #2 merged on devops_endterm, conflict resolved, and v1.0 tagged.</div>
       </div>
       
